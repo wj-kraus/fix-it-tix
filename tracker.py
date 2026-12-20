@@ -33,7 +33,7 @@ def list_ticket():
 
 # This while loop prompts the user to select a function from a numbered menu
 
-show_menu = True
+show_menu = True # set initial menu flag
 
 while True:
 
@@ -47,7 +47,7 @@ while True:
         add_ticket()
     elif choice == "2":
         list_ticket()
-    elif choice == "3":
+    elif choice == "3": #adding simple help menu to describe user functions
         print("""
     Fix it Tix - Help
     1. Add ticket       - create a new ticket with a description and priority
@@ -55,7 +55,7 @@ while True:
     3. Help             - show this message
     4. Quit             - exit the program\n""")
 
-        show_menu = False
+        show_menu = False # setting menu flag to false here bypasses the menu for an immediate input request after help menu
 
     elif choice == "4":
         print("Goodbye!")
