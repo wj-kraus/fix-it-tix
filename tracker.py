@@ -9,20 +9,44 @@ This program provides a simple text menu based interface to add, list, close, an
 Tickets are saved to tickets.json so they persist between runs.
 """
 
+# Defining functions for storing new tickets and displaying tickets that have been added in list form.
+
+tickets = []
+
+def add_ticket():
+    description = input("Describe the issue: ")
+    priority = input("Add a priority level: (low/medium/high): ").lower()
+    ticket = {
+        "ID": len(tickets) + 1,
+        "Description": description,
+        "Priority": priority,
+        "Status": "Open",
+    }
+    tickets.append(ticket)
+    print("Ticket Added!", ticket["ID"])
+
+def list_ticket():
+    if not tickets:
+        print("No tickets in database.")
+    for t in tickets:
+        print(f"#{t['ID']} [{t['Status']}] ({t['Priority']}) {t['Description']}")
+
 # This while loop prompts the user to select a function from a numbered menu
 
 show_menu = True
 
 while True:
+
     if show_menu:
         print("Welcome to: Fix it Tix - Help Desk Ticket Tracker!\n \nPlease make a selection:\n1. Add ticket\n2. List tickets\n3. Help\n4. Quit\n")
     show_menu = True # reset back to default each time
+
     choice = input("Enter your choice: ")
 
     if choice == "1":
-        print("Adding ticket...")
+        add_ticket()
     elif choice == "2":
-        print("Listing tickets...")
+        list_ticket()
     elif choice == "3":
         print("""
     Fix it Tix - Help
@@ -32,6 +56,7 @@ while True:
     4. Quit             - exit the program\n""")
 
         show_menu = False
+
     elif choice == "4":
         print("Goodbye!")
         break
