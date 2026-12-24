@@ -11,9 +11,9 @@ Tickets are saved to tickets.json so they persist between runs.
 
 import datetime
 
-# Defining functions for storing new tickets and displaying tickets that have been added in list form.
 tickets = []
 
+# function for storing new tickets
 def add_ticket():
     description = input("Describe the issue: ")
     timestamp = datetime.date.today()
@@ -36,19 +36,31 @@ def add_ticket():
     tickets.append(ticket)
     print("Ticket Added!", ticket["ID"])
 
+# function for displaying stored tickets in list form.
 def list_ticket():
     if not tickets:
         print("No tickets in database.")
     for t in tickets: # Defining output structure for opened tickets in list
         print(f"#{t['ID']} {t['Time Stamp']} [{t['Status']}] ({t['Priority']}) {t['Description']}")
 
-# This while loop prompts the user to select a function from a numbered menu
+
+# function for closing a stored ticket
+def close_ticket():
+    toClose = input("Enter the ticket ID you would like to close: ")
+    for t in tickets:
+        if str(t["ID"]) == toClose:
+            t["Status"] = "Closed"
+            print(f"Ticket #{t['ID']} has been closed.")
+            return
+        print("Ticket entered not found.")
+
 
 show_menu = True # set initial menu flag
 
+# This while loop prompts the user to select a function from a numbered menu
 while True:
 
-    if show_menu:
+    if show_menu: # initial interface menu
         print("Welcome to: Fix it Tix - Help Desk Ticket Tracker!\n \nPlease make a selection:\n1. Add ticket\n2. List tickets\n3. Help\n4. Quit\n")
     show_menu = True # reset back to default each time
 
@@ -58,7 +70,7 @@ while True:
         add_ticket()
     elif choice == "2":
         list_ticket()
-    elif choice == "3": #adding simple help menu to describe user functions
+    elif choice == "3": # adding simple help menu to describe user functions
         print("""
     Fix it Tix - Help
     1. Add ticket       - create a new ticket with a description and priority
