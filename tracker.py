@@ -11,12 +11,13 @@ Tickets are saved to tickets.json so they persist between runs.
 
 import datetime
 
+divider = "=" * 100
 tickets = []
 
 # function for storing new tickets
 def add_ticket():
     description = input("Describe the issue: ")
-    timestamp = datetime.date.today()
+    timestamp = str(datetime.date.today())
 
     while True: # This while loop asks for a priority input and checks against a list of acceptable answers before proceeding
 
@@ -48,41 +49,60 @@ def list_ticket():
 def close_ticket():
     toClose = input("Enter the ticket ID you would like to close: ")
     for t in tickets:
-        if str(t["ID"]) == toClose:
+        if str(t["ID"]) == toClose and t["Status"] == "Open":
             t["Status"] = "Closed"
-            print(f"Ticket #{t['ID']} has been closed.")
+            print(f"Ticket: #{t['ID']} has been closed.")
             return
-        print("Ticket entered not found.")
+        elif str(t["ID"]) == toClose and t["Status"] == "Closed":
+            print(f"Ticket: #{t['ID']} is already closed.")
+            return
+    print("Ticket not found.")
 
-
-show_menu = True # set initial menu flag
+# function for reopening a closed ticket
+def reopen_ticket():
+    reOpen = input("Enter the ticket ID you would like to reopen: ")
+    for t in tickets:
+        if str(t["ID"]) == reOpen and t["Status"] == "Open":
+            print(f"Ticket: #{t['ID']} is already open.")
+            return
+        elif str(t["ID"]) == reOpen and t["Status"] == "Closed":
+            t["Status"] = "Open"
+            print(f"Ticket: #{t['ID']} has been reopened.")
+            return
+    print("Ticket not found.")
 
 # This while loop prompts the user to select a function from a numbered menu
+show_menu = True # set initial menu flag
 while True:
 
     if show_menu: # initial interface menu
-        print("Welcome to: Fix it Tix - Help Desk Ticket Tracker!\n \nPlease make a selection:\n1. Add ticket\n2. List tickets\n3. Help\n4. Quit\n")
+        print(f"{'=' * 100}\n\n{' ' * 25}Welcome to: Fix it Tix - Help Desk Ticket Tracker!\n\n{'=' * 100}\nPlease make a selection:\n\n1. Add ticket\n2. List tickets\n3. Close a Ticket\n4. Reopen a ticket\n5. Help\n6. Quit\n")
     show_menu = True # reset back to default each time
 
-    choice = input("Enter your choice: ")
+    choice = input(f"Enter your choice: ")
 
     if choice == "1":
         add_ticket()
     elif choice == "2":
         list_ticket()
-    elif choice == "3": # adding simple help menu to describe user functions
+    elif choice == "3":
+        close_ticket()
+    elif choice == "4":
+        reopen_ticket()
+    elif choice == "5": # adding simple help menu to describe user functions
         print("""
     Fix it Tix - Help
     1. Add ticket       - create a new ticket with a description and priority
     2. List tickets     - show all tickets and their status
-    3. Help             - show this message
-    4. Quit             - exit the program\n""")
+    3. Close ticket     - close a ticket
+    4. Reopen ticket    - reopen a closed ticket
+    5. Help             - show this message
+    6. Quit             - exit the program\n""")
 
         show_menu = False # setting menu flag to false here bypasses the menu for an immediate input request after help menu
 
-    elif choice == "4":
+    elif choice == "6":
         print("Goodbye!")
         break
     else:
-        print("Please enter a number between 1 and 4")
-
+        print("Please enter a number between 1 and 6")
