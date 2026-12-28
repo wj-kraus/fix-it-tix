@@ -26,6 +26,17 @@ def save_tickets():
     with open("tickets.json", "w") as f:
         json.dump(tickets, f, indent=2)
 
+# adding a function menu after a task output
+def working_menu():
+    print("""
+    What would you like to do:\n  
+    1. Add ticket       
+    2. List tickets     
+    3. Close ticket     
+    4. Reopen ticket    
+    5. Help             
+    6. Quit\n""")
+
 tickets = load_tickets()
 
 # function for storing new tickets
@@ -58,6 +69,7 @@ def add_ticket():
     tickets.append(ticket)
     save_tickets()
     print("Ticket Added!", ticket["ID"])
+    working_menu()
 
 # function for displaying stored tickets in list form.
 def list_ticket():
@@ -66,15 +78,7 @@ def list_ticket():
         print("No tickets in database.")
     for t in tickets: # Defining output structure for opened tickets in list
         print(f"#{t['ID']} {t['Time Stamp']} [{t['Status']}] ({t['Priority']}) {t['Description']}")
-    # adding a function menu after the list output
-    print("""
-    What would you like to do:\n  
-    1. Add ticket       - create a new ticket with a description and priority
-    2. List tickets     - show all tickets and their status
-    3. Close ticket     - close a ticket
-    4. Reopen ticket    - reopen a closed ticket
-    5. Help             - show this message
-    6. Quit             - exit the program\n""")
+    working_menu()
 
 # function for closing a stored ticket
 def close_ticket():
@@ -84,6 +88,7 @@ def close_ticket():
             t["Status"] = "Closed"
             print(f"Ticket: #{t['ID']} has been closed.")
             save_tickets()
+            working_menu()
             return
         elif str(t["ID"]) == toClose and t["Status"] == "Closed":
             print(f"Ticket: #{t['ID']} is already closed.")
@@ -101,6 +106,7 @@ def reopen_ticket():
             t["Status"] = "Open"
             print(f"Ticket: #{t['ID']} has been reopened.")
             save_tickets()
+            working_menu()
             return
     print("Ticket not found.")
 
@@ -116,13 +122,16 @@ while True:
 
     if choice == "1":
         add_ticket()
+        show_menu = False # flag bypasses the menu for an immediate input request
     elif choice == "2":
         list_ticket()
-        show_menu = False # flag bypasses the menu for an immediate input request after list output)
+        show_menu = False
     elif choice == "3":
         close_ticket()
+        show_menu = False
     elif choice == "4":
         reopen_ticket()
+        show_menu = False
     elif choice == "5": # adding simple help menu to describe user functions
         print("""
     Fix it Tix - Help
@@ -132,7 +141,7 @@ while True:
     4. Reopen ticket    - reopen a closed ticket
     5. Help             - show this message
     6. Quit             - exit the program\n""")
-        show_menu = False # setting menu flag to false here bypasses the menu for an immediate input request after help menu
+        show_menu = False
 
     elif choice == "6":
         print("Goodbye!")
