@@ -14,6 +14,8 @@ import json
 
 divider = "=" * 100
 
+#---------------Functions---------------
+
 # functions to save tickets to JSON file and load into/out of program
 def load_tickets():
     try:
@@ -80,6 +82,19 @@ def list_ticket():
         print(f"#{t['ID']} {t['Time Stamp']} [{t['Status']}] ({t['Priority']}) {t['Description']}")
     working_menu()
 
+# function to filter tickets by priority, keyword, or status
+def filter_tickets():
+    wanted = input("Enter priority to display: ").lower()
+    print(f'\n{divider}\n\nCurrent Tickets by Status: "{wanted}"\n ')
+    matches = [t for t in tickets if t["Priority"] == wanted]
+    if not matches:
+        print("No matching tickets found.")
+    for t in matches:
+        print(f"#{t['ID']} {t['Time Stamp']} [{t['Status']}] {t['Description']}")
+    working_menu()
+
+    #Goals: add input map to create input shortcuts, add additional filter options (keyword, status)
+
 # function for closing a stored ticket
 def close_ticket():
     toClose = input("Enter the ticket ID you would like to close: ")
@@ -110,15 +125,18 @@ def reopen_ticket():
             return
     print("Ticket not found.")
 
+#---------------Main Program Loop---------------
+
 # This while loop prompts the user to select a function from a numbered menu
 show_menu = True # set initial menu flag
 while True:
 
     if show_menu: # initial interface menu
-        print(f"{'=' * 100}\n\n{' ' * 25}Welcome to: Fix it Tix - Help Desk Ticket Tracker!\n\n{'=' * 100}\nPlease make a selection:\n\n1. Add ticket\n2. List tickets\n3. Close a Ticket\n4. Reopen a ticket\n5. Help\n6. Quit\n")
+        print(f"\n\n{'=' * 100}\n\n{' ' * 25}Welcome to: Fix it Tix - Help Desk Ticket Tracker!\n\n{'=' * 100}\n\nPlease make a selection:\n\n1. Add ticket\n2. List tickets\n3. Filter Tickets\n4. Close a ticket\n5. Reopen a Ticket\n6. Help Menu\n7. Quit\n")
     show_menu = True # reset back to default each time
 
     choice = input(f"Enter your choice: ")
+    print(" ")
 
     if choice == "1":
         add_ticket()
@@ -127,12 +145,15 @@ while True:
         list_ticket()
         show_menu = False
     elif choice == "3":
-        close_ticket()
+        filter_tickets()
         show_menu = False
     elif choice == "4":
+        close_ticket()
+        show_menu = False
+    elif choice == "5":
         reopen_ticket()
         show_menu = False
-    elif choice == "5": # adding simple help menu to describe user functions
+    elif choice == "6": # adding simple help menu to describe user functions
         print("""
     Fix it Tix - Help
     1. Add ticket       - create a new ticket with a description and priority
@@ -143,8 +164,9 @@ while True:
     6. Quit             - exit the program\n""")
         show_menu = False
 
-    elif choice == "6":
+    elif choice == "7":
         print("Goodbye!")
         break
     else:
-        print("Please enter a number between 1 and 6")
+        print("Please enter a number between 1 and 7")
+        show_menu = False
