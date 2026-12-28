@@ -10,9 +10,23 @@ Tickets are saved to tickets.json so they persist between runs.
 """
 
 import datetime
+import json
 
 divider = "=" * 100
-tickets = []
+
+# functions to save tickets to JSON file and load into/out of program
+def load_tickets():
+    try:
+        with open("tickets.json") as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return []
+
+def save_tickets():
+    with open("tickets.json", "w") as f:
+        json.dump(tickets, f, indent=2)
+
+tickets = load_tickets()
 
 # function for storing new tickets
 def add_ticket():
@@ -35,6 +49,7 @@ def add_ticket():
         "Status": "Open",
     }
     tickets.append(ticket)
+    save_tickets()
     print("Ticket Added!", ticket["ID"])
 
 # function for displaying stored tickets in list form.
@@ -52,6 +67,7 @@ def close_ticket():
         if str(t["ID"]) == toClose and t["Status"] == "Open":
             t["Status"] = "Closed"
             print(f"Ticket: #{t['ID']} has been closed.")
+            save_tickets()
             return
         elif str(t["ID"]) == toClose and t["Status"] == "Closed":
             print(f"Ticket: #{t['ID']} is already closed.")
@@ -68,6 +84,7 @@ def reopen_ticket():
         elif str(t["ID"]) == reOpen and t["Status"] == "Closed":
             t["Status"] = "Open"
             print(f"Ticket: #{t['ID']} has been reopened.")
+            save_tickets()
             return
     print("Ticket not found.")
 
