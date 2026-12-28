@@ -30,13 +30,20 @@ tickets = load_tickets()
 
 # function for storing new tickets
 def add_ticket():
-    description = input("Describe the issue: ")
+    description = input("Please describe the issue: ")
     timestamp = str(datetime.date.today())
-
+    priorityMap = {
+        "l": "low",
+        "m": "medium",
+        "h": "high",
+        "low": "low",
+        "medium": "medium",
+        "high": "high",
+    }
     while True: # This while loop asks for a priority input and checks against a list of acceptable answers before proceeding
-
-        priority = input("Add a priority level: (low/medium/high)").lower()
-        if priority in ["low", "medium", "high"]:
+        priorityInput = input("Add a priority level: (low/medium/high)").lower()
+        if priorityInput in priorityMap:
+            priority = priorityMap[priorityInput]
             break
         else:
             print("Please enter a valid priority level: (low/medium/high)")
@@ -54,11 +61,20 @@ def add_ticket():
 
 # function for displaying stored tickets in list form.
 def list_ticket():
+    print(f"{divider}\n\nCurrent Tickets: \n")
     if not tickets:
         print("No tickets in database.")
     for t in tickets: # Defining output structure for opened tickets in list
         print(f"#{t['ID']} {t['Time Stamp']} [{t['Status']}] ({t['Priority']}) {t['Description']}")
-
+    # adding a function menu after the list output
+    print("""
+    What would you like to do:\n  
+    1. Add ticket       - create a new ticket with a description and priority
+    2. List tickets     - show all tickets and their status
+    3. Close ticket     - close a ticket
+    4. Reopen ticket    - reopen a closed ticket
+    5. Help             - show this message
+    6. Quit             - exit the program\n""")
 
 # function for closing a stored ticket
 def close_ticket():
@@ -102,6 +118,7 @@ while True:
         add_ticket()
     elif choice == "2":
         list_ticket()
+        show_menu = False # flag bypasses the menu for an immediate input request after list output)
     elif choice == "3":
         close_ticket()
     elif choice == "4":
@@ -115,7 +132,6 @@ while True:
     4. Reopen ticket    - reopen a closed ticket
     5. Help             - show this message
     6. Quit             - exit the program\n""")
-
         show_menu = False # setting menu flag to false here bypasses the menu for an immediate input request after help menu
 
     elif choice == "6":
