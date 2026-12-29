@@ -127,10 +127,10 @@ def filter_tickets():
     elif filterChoice == "keyword":
         while True:
             wanted = input('Select a keyword in "Description": ').lower()
-            if wanted in {"Description"}:
+            if wanted:
                 break
             else:
-                print("Keyword not found.")
+                print("Please enter a keyword.")
         matches = [t for t in tickets if wanted in t["Description"].lower()]
     elif filterChoice == "status":
         while True:
@@ -149,8 +149,6 @@ def filter_tickets():
     for t in matches:
         print(f"#{t['ID']} {t['Time Stamp']} [{t['Status']}] ({t['Priority']}) {t['Description']}")
     working_menu()
-
-#----> Goals: add input map to create input shortcuts
 
 # function for closing a stored ticket
 def close_ticket():
