@@ -85,21 +85,61 @@ def list_ticket():
 
 # function to filter tickets by priority, keyword, or status
 def filter_tickets():
+    filterMap = {
+        "p": "priority",
+        "k": "keyword",
+        "s": "status",
+        "priority": "priority",
+        "keyword": "keyword",
+        "status": "status",
+    }
+    priorityMap = {
+        "l": "low",
+        "m": "medium",
+        "h": "high",
+        "low": "low",
+        "medium": "medium",
+        "high": "high",
+    }
+    statusMap = {
+        "o": "open",
+        "c": "closed",
+        "open": "open",
+        "closed": "closed",
+    }
     while True:
-        filterChoice = input(str("Please select a filter to continue (Priority/Keyword/Status): ")).lower()
-        if filterChoice in ["priority", "keyword", "status"]:
+        filterInput = input("Please select a filter to continue (Priority/Keyword/Status): ").lower()
+        if filterInput in filterMap:
+            filterChoice = filterMap[filterInput]
             break
         else:
-            print("Please enter a valid filter.")
+            print("Invalid filter.")
 
     if filterChoice == "priority":
-        wanted = input("Select a priority level (low/medium/high): ").lower()
+        while True:
+            wanted = input("Select a priority level (low/medium/high): ").lower()
+            if wanted in priorityMap:
+                wanted = priorityMap[wanted]
+                break
+            else:
+                print("Invalid priority level.")
         matches = [t for t in tickets if t["Priority"] == wanted]
     elif filterChoice == "keyword":
-        wanted = input('Select a keyword in "Description": ').lower()
+        while True:
+            wanted = input('Select a keyword in "Description": ').lower()
+            if wanted in {"Description"}:
+                break
+            else:
+                print("Keyword not found.")
         matches = [t for t in tickets if wanted in t["Description"].lower()]
     elif filterChoice == "status":
-        wanted = input("Select a status level (open/closed): ").lower()
+        while True:
+            wanted = input("Select a status level (open/closed): ").lower()
+            if wanted in statusMap:
+                wanted = statusMap[wanted]
+                break
+            else:
+                print("Invalid status level.")
         matches = [t for t in tickets if t["Status"].lower() == wanted]
 
     print(f'\n{divider}\n\nCurrent Tickets matching: {filterChoice} "{wanted}"\n')
