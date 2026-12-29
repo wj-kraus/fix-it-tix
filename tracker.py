@@ -14,7 +14,7 @@ import json
 
 divider = "=" * 100
 
-#---------------Functions---------------
+#-------------------------Functions-------------------------
 
 # functions to save tickets to JSON file and load into/out of program
 def load_tickets():
@@ -34,10 +34,11 @@ def working_menu():
     What would you like to do:\n  
     1. Add ticket       
     2. List tickets     
-    3. Close ticket     
-    4. Reopen ticket    
-    5. Help             
-    6. Quit\n""")
+    3. Filter tickets     
+    4. Close a ticket    
+    5. Reopen ticket             
+    6. Help
+    7. Quit\n""")
 
 tickets = load_tickets()
 
@@ -84,16 +85,32 @@ def list_ticket():
 
 # function to filter tickets by priority, keyword, or status
 def filter_tickets():
-    wanted = input("Enter priority to display: ").lower()
-    print(f'\n{divider}\n\nCurrent Tickets by Status: "{wanted}"\n ')
-    matches = [t for t in tickets if t["Priority"] == wanted]
+    while True:
+        filterChoice = input(str("Please select a filter to continue (Priority/Keyword/Status): ")).lower()
+        if filterChoice in ["priority", "keyword", "status"]:
+            break
+        else:
+            print("Please enter a valid filter.")
+
+    if filterChoice == "priority":
+        wanted = input("Select a priority level (low/medium/high): ").lower()
+        matches = [t for t in tickets if t["Priority"] == wanted]
+    elif filterChoice == "keyword":
+        wanted = input('Select a keyword in "Description": ').lower()
+        matches = [t for t in tickets if wanted in t["Description"].lower()]
+    elif filterChoice == "status":
+        wanted = input("Select a status level (open/closed): ").lower()
+        matches = [t for t in tickets if t["Status"].lower() == wanted]
+
+    print(f'\n{divider}\n\nCurrent Tickets matching: {filterChoice} "{wanted}"\n')
+
     if not matches:
         print("No matching tickets found.")
     for t in matches:
-        print(f"#{t['ID']} {t['Time Stamp']} [{t['Status']}] {t['Description']}")
+        print(f"#{t['ID']} {t['Time Stamp']} [{t['Status']}] ({t['Priority']}) {t['Description']}")
     working_menu()
 
-    #Goals: add input map to create input shortcuts, add additional filter options (keyword, status)
+#----> Goals: add input map to create input shortcuts
 
 # function for closing a stored ticket
 def close_ticket():
@@ -125,7 +142,7 @@ def reopen_ticket():
             return
     print("Ticket not found.")
 
-#---------------Main Program Loop---------------
+#--------------------Main Program Loop--------------------
 
 # This while loop prompts the user to select a function from a numbered menu
 show_menu = True # set initial menu flag
@@ -158,10 +175,11 @@ while True:
     Fix it Tix - Help
     1. Add ticket       - create a new ticket with a description and priority
     2. List tickets     - show all tickets and their status
-    3. Close ticket     - close a ticket
-    4. Reopen ticket    - reopen a closed ticket
-    5. Help             - show this message
-    6. Quit             - exit the program\n""")
+    3. Filter tickets   - Filter tickets by priority, keyword or status
+    4. Close ticket     - Close a ticket
+    5. Reopen ticket    - reopen a closed ticket
+    6. Help             - show this message
+    7. Quit             - exit the program\n""")
         show_menu = False
 
     elif choice == "7":
@@ -170,3 +188,49 @@ while True:
     else:
         print("Please enter a number between 1 and 7")
         show_menu = False
+
+#-----> Extended Goals: condense input options into single optioned inputs ex. open/close merged into single "Update status" function
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
